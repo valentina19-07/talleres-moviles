@@ -15,6 +15,7 @@ class AuthService {
     );
 
     final body = jsonDecode(response.body);
+    print('LOGIN RESPONSE: $body');
 
     if (response.statusCode == 200) {
       return UserModel.fromJson(body);
@@ -39,9 +40,10 @@ class AuthService {
         'name': name,
         'email': email,
         'password': password,
-        'password_confirmation': password,
       }),
     );
+
+    print('REGISTER RESPONSE: ${response.statusCode} - ${response.body}');
 
     if (response.statusCode != 200 && response.statusCode != 201) {
       final body = jsonDecode(response.body);
